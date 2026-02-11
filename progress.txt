@@ -7,7 +7,7 @@ Started: 2026-02-11T16:02Z
 - TypeScript with CommonJS modules, target ES2020, strict mode
 - Source in src/, output in dist/
 - Tests in src/__tests__/ using Jest + ts-jest
-- node-fetch v2 (CommonJS compatible) — import as `import fetch from 'node-fetch'`
+- node-fetch v2 (CommonJS compatible) — import as `import fetch from 'node-fetch'`, needs @types/node-fetch for types
 - Entry point: src/index.ts exports main(), runs on `require.main === module`
 - Build: `npm run build` (tsc), Test: `npm test` (jest), Start: `npm start` (node dist/index.js)
 
@@ -22,4 +22,12 @@ Started: 2026-02-11T16:02Z
 - Created src/__tests__/index.test.ts with 2 tests (main is function, main logs correctly)
 - Added .gitignore for node_modules/ and dist/
 - **Learnings:** Basic project skeleton works cleanly, no special config needed
+---
+
+## 2026-02-11 16:04 - US-002: Implement fetchTopStories module to retrieve top story IDs from HN API
+- Created src/api.ts with fetchTopStoryIds(count) that fetches HN top stories API and slices to count
+- Installed @types/node-fetch for type declarations (node-fetch v2 needs separate types)
+- Created src/__tests__/api.test.ts with 3 tests: correct count slicing, fewer-than-requested edge case, HTTP error handling
+- All 5 tests pass (2 from US-001 + 3 new)
+- **Learnings:** node-fetch v2 needs @types/node-fetch installed separately for typecheck to pass
 ---
