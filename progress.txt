@@ -1,0 +1,25 @@
+# Progress Log
+Run: hn-scraper-feature
+Task: Build CLI tool that scrapes top 10 HN stories
+Started: 2026-02-11T16:02Z
+
+## Codebase Patterns
+- TypeScript with CommonJS modules, target ES2020, strict mode
+- Source in src/, output in dist/
+- Tests in src/__tests__/ using Jest + ts-jest
+- node-fetch v2 (CommonJS compatible) — import as `import fetch from 'node-fetch'`
+- Entry point: src/index.ts exports main(), runs on `require.main === module`
+- Build: `npm run build` (tsc), Test: `npm test` (jest), Start: `npm start` (node dist/index.js)
+
+---
+
+## 2026-02-11 16:03 - US-001: Initialize project with TypeScript, node-fetch, and test framework
+- Set up package.json with build/start/test scripts
+- Installed node-fetch@2, typescript, ts-node, jest, ts-jest, @types/node, @types/jest
+- Created tsconfig.json (strict, ES2020, CommonJS, outDir dist/)
+- Created jest.config.js with ts-jest preset
+- Created src/index.ts with main() exporting and conditional execution
+- Created src/__tests__/index.test.ts with 2 tests (main is function, main logs correctly)
+- Added .gitignore for node_modules/ and dist/
+- **Learnings:** Basic project skeleton works cleanly, no special config needed
+---
