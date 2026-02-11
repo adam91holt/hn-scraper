@@ -31,3 +31,21 @@ Started: 2026-02-11T16:02Z
 - All 5 tests pass (2 from US-001 + 3 new)
 - **Learnings:** node-fetch v2 needs @types/node-fetch installed separately for typecheck to pass
 ---
+
+## 2026-02-11 16:05 - US-003: Implement fetchStoryDetail module to retrieve title and URL for a single story
+- Added `Story` interface (title, url) exported from src/api.ts
+- Added `fetchStoryDetail(id)` that fetches item JSON and returns Story
+- Falls back to `https://news.ycombinator.com/item?id={id}` when url is null/undefined (using nullish coalescing)
+- Added 4 tests: normal case, missing url, null url, HTTP error
+- All 9 tests pass, typecheck clean
+- **Learnings:** Nullish coalescing (`??`) handles both null and undefined url fields cleanly
+---
+
+## 2026-02-11 16:07 - US-004: Implement formatter to display stories as a numbered list
+- Created src/formatter.ts with `formatStories(stories: Story[]): string`
+- Formats each story as `{n}. {title}\n   {url}`, joined by newline, 1-based numbering
+- Empty array returns empty string
+- Created src/__tests__/formatter.test.ts with 5 tests: empty array, single story, multiple stories, 1-based numbering, URL indentation
+- All 14 tests pass, typecheck clean
+- **Learnings:** Pure formatting functions are simple to test — no mocking needed
+---
