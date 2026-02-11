@@ -49,3 +49,14 @@ Started: 2026-02-11T16:02Z
 - All 14 tests pass, typecheck clean
 - **Learnings:** Pure formatting functions are simple to test — no mocking needed
 ---
+
+## 2026-02-11 16:08 - US-005: Wire up main CLI entry point and add integration test
+- Updated src/index.ts: main() now orchestrates fetchTopStoryIds(10) → Promise.all(fetchStoryDetail) → formatStories → console.log
+- Added shebang #!/usr/bin/env node
+- Added error handling: catch block writes to stderr and exits with code 1
+- Added "bin" field to package.json pointing to dist/index.js
+- Created src/__tests__/integration.test.ts with 3 tests: happy path (mocked fetch, verifies numbered output), fetch rejection error handling, HTTP error handling
+- Updated src/__tests__/index.test.ts to match new async main() signature
+- All 17 tests pass, typecheck clean, build succeeds
+- **Learnings:** jest.requireActual('node-fetch') gives access to Response constructor for building mock responses while the default export is mocked
+---
